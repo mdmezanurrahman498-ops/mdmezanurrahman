@@ -267,3 +267,27 @@ header nav a:hover { color: #e4c68d; }
   #home .hero-cutout-ground { width:92%; height:38px; bottom:1.5%; }
   #home .hero-cutout-glow { width:108%; height:76%; }
 }
+
+
+/* Final responsive portrait correction: centered and fully visible on phones */
+@media(min-width:768px) {
+  #home .hero-cutout-wrap { width:100%; max-width:980px; height:min(112vh,1020px); min-height:850px; justify-self:center; overflow:visible; }
+  #home .hero-cutout-image { width:190%; max-width:none; height:100%; max-height:none; margin-left:-45%; object-fit:contain; object-position:center bottom; transform:scale(1.1); transform-origin:center bottom; }
+}
+@media(max-width:767px) {
+  #home { overflow-x:clip; }
+  #home .hero-cutout-wrap {
+    box-sizing:border-box; width:100%; max-width:100%; min-width:0;
+    height:clamp(560px,78svh,760px); min-height:560px;
+    margin:0; padding:0; transform:none; justify-self:stretch;
+    overflow:hidden; position:relative;
+  }
+  #home .hero-cutout-image {
+    display:block; box-sizing:border-box; width:100%; max-width:100%;
+    height:100%; max-height:100%; margin:0; padding:0;
+    object-fit:contain; object-position:center bottom;
+    transform:none; position:relative; left:auto; right:auto;
+  }
+  #home .hero-cutout-glow { left:50%; width:100%; transform:translateX(-50%); }
+  #home .hero-cutout-ground { left:50%; width:90%; transform:translateX(-50%); bottom:2%; }
+}
