@@ -33,20 +33,10 @@ export default function App(){
   <motion.div variants={rise} className="mt-9 flex flex-wrap gap-3"><a href="#about" className="inline-flex items-center gap-3 rounded-full bg-champagne px-6 py-3.5 text-sm font-semibold text-forest shadow-[0_8px_35px_rgba(216,189,131,.16)] transition hover:-translate-y-1">{bn?'আমার সম্পর্কে জানুন':'Discover my story'}<ArrowUpRight size={16}/></a><a href="#work" className="glass inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm text-white/85 transition hover:-translate-y-1">{bn?'আমার কাজ দেখুন':'Explore my work'}<ArrowRight size={16}/></a></motion.div>
   <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] tracking-[.16em] text-white/40"><span>EDUCATION</span><span className="h-1 w-1 rounded-full bg-champagne/70"/><span>TECHNOLOGY</span><span className="h-1 w-1 rounded-full bg-champagne/70"/><span>CREATIVITY</span></motion.div>
  </motion.div>
- <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:1.1,ease:[.22,1,.36,1],delay:.18}} className="relative order-1 mx-auto w-full max-w-[470px] md:order-2">
-  <div className="portrait-halo absolute left-1/2 top-1/2 aspect-square w-[108%] -translate-x-1/2 -translate-y-1/2 rounded-full"/>
-  <div className="portrait-orbit portrait-orbit-one absolute left-1/2 top-1/2 aspect-square w-[112%] -translate-x-1/2 -translate-y-1/2 rounded-full"/>
-  <div className="portrait-orbit portrait-orbit-two absolute left-1/2 top-1/2 aspect-square w-[123%] -translate-x-1/2 -translate-y-1/2 rounded-full"/>
-  <div className="portrait-frame relative mx-auto w-[82%] overflow-hidden rounded-t-[48%] rounded-b-[2.4rem] border border-champagne/35 bg-[#111] p-[7px] shadow-[0_35px_100px_rgba(0,0,0,.55)]">
-   <div className="relative aspect-[4/5] overflow-hidden rounded-t-[48%] rounded-b-[2rem] bg-[radial-gradient(ellipse_at_50%_30%,#33302a,#101010_70%)]">
-    {profile.photo_url?<img src={profile.photo_url} alt={name} className="portrait-image absolute inset-0 h-full w-full object-cover object-[center_28%]"/>:<div className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_35%,rgba(201,168,117,.2),transparent_48%)] text-center"><div className="flex h-28 w-28 items-center justify-center rounded-full border border-champagne/35 bg-champagne/10 text-5xl font-semibold text-champagne">M</div><span className="mt-6 text-[10px] tracking-[.3em] text-champagne/70">MD MEZANUR RAHMAN</span><span className="mt-2 text-xs tracking-[.18em] text-white/40">EDUCATOR · CREATOR</span></div>}
-    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10"/>
-    <div className="absolute bottom-5 left-0 right-0 text-center"><span className="text-[9px] font-medium tracking-[.34em] text-white/75">MD MEZANUR RAHMAN</span></div>
-   </div>
-  </div>
-  <div className="pointer-events-none absolute -right-1 top-[24%] [writing-mode:vertical-rl] text-[9px] tracking-[.35em] text-champagne/65">EDUCATOR · DEVELOPER · CREATOR · VOLUNTEER</div>
-  <div className="pointer-events-none absolute -left-1 bottom-[19%] [writing-mode:vertical-rl] rotate-180 text-[9px] tracking-[.3em] text-white/35">LEARN · BUILD · CONTRIBUTE</div>
-  <div className="relative mt-7 flex items-center justify-center gap-3 text-[9px] tracking-[.28em] text-white/40"><span className="h-px w-8 bg-champagne/55"/>PERSONAL PORTFOLIO<span className="h-px w-8 bg-champagne/55"/></div>
+ <motion.div initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:1,ease:[.22,1,.36,1],delay:.12}} className="hero-cutout-wrap relative order-1 mx-auto flex w-full max-w-[620px] items-end justify-center md:order-2">
+  <div className="hero-cutout-glow absolute bottom-[8%] left-1/2 h-[72%] w-[88%] -translate-x-1/2 rounded-full"/>
+  <div className="hero-cutout-ground absolute bottom-[2%] left-1/2 h-8 w-[72%] -translate-x-1/2 rounded-[50%]"/>
+  {profile.photo_url?<img src={profile.photo_url} alt={name} className="hero-cutout-image relative z-10 block h-[min(76vh,760px)] max-h-[760px] w-full object-contain object-bottom" />:<div className="relative z-10 flex h-[min(76vh,760px)] w-full items-center justify-center text-center"><div><span className="block text-8xl font-semibold tracking-[-.08em] text-white/10">MR</span><span className="mt-4 block text-[10px] tracking-[.3em] text-champagne/60">YOUR FULL-LENGTH PORTRAIT</span><span className="mt-2 block text-xs text-white/35">Upload a transparent PNG or WebP</span></div></div>}
  </motion.div>
  <div className="absolute bottom-8 left-5 flex items-center gap-3 text-[9px] tracking-[.3em] text-white/35 md:left-10"><ArrowDown size={13}/>{bn?'আরও নিচে দেখুন':'SCROLL TO EXPLORE'}</div>
 </section>
