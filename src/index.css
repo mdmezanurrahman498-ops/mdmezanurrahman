@@ -97,3 +97,83 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .glass { transition: none !important; }
 }
+
+
+/* --- Premium black editorial portfolio direction --- */
+:root {
+  color: #f5f1e9;
+  background: #0c0c0c;
+  color-scheme: dark;
+  font-family: 'Kanit', 'Hind Siliguri', sans-serif;
+}
+body {
+  background: #0c0c0c;
+  color: #f5f1e9;
+}
+.font-bn { font-family: 'Hind Siliguri', sans-serif; }
+.bg-forest { background-color: #0c0c0c !important; }
+.text-forest { color: #0c0c0c !important; }
+.text-ivory { color: #f5f1e9 !important; }
+.text-champagne { color: #d6b77b !important; }
+.bg-champagne { background-color: #d6b77b !important; }
+.border-champagne\/30 { border-color: rgba(214,183,123,.3) !important; }
+.gold-text {
+  background: linear-gradient(105deg,#f5ead2 0%,#c5a36b 48%,#f0dfbd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.site-grid {
+  background-image:
+    linear-gradient(rgba(214,183,123,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(214,183,123,.035) 1px,transparent 1px);
+  background-size: 68px 68px;
+}
+.glass {
+  background: linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  border: 1px solid rgba(214,183,123,.16);
+  box-shadow: 0 18px 55px rgba(0,0,0,.22);
+  backdrop-filter: blur(22px) saturate(125%);
+}
+.orb { opacity: .25; }
+header a, header button { transition: color .25s ease, transform .25s ease; }
+header nav a:hover { color: #e4c68d; }
+#home {
+  min-height: min(920px, calc(100svh - 88px));
+  padding-top: clamp(2rem,5vw,5rem);
+  padding-bottom: 6rem;
+}
+#home h1 {
+  font-family: 'Kanit','Hind Siliguri',sans-serif;
+  font-size: clamp(3rem,7.3vw,6.8rem);
+  line-height: .99;
+  letter-spacing: -.045em;
+}
+#home > div:nth-of-type(2) > div:first-child {
+  border-color: rgba(214,183,123,.22);
+  background: linear-gradient(145deg,#171717,#080808);
+}
+#home img { filter: saturate(.82) contrast(1.04); }
+#about, #work, #journal, #gallery, #education, #experience, #volunteer, #contact {
+  scroll-margin-top: 5rem;
+}
+#about, #journal, #volunteer { background-color: #111 !important; }
+#work { background: #0c0c0c; }
+#work article, #work a { border-color: rgba(214,183,123,.19); }
+#contact form input, #contact form textarea {
+  color: #f5f1e9;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(214,183,123,.18);
+}
+#contact form input:focus, #contact form textarea:focus {
+  border-color: rgba(214,183,123,.65);
+  box-shadow: 0 0 0 3px rgba(214,183,123,.08);
+}
+@media (max-width: 767px) {
+  #home { min-height: auto; padding-bottom: 5.5rem; }
+  #home h1 { font-size: clamp(2.8rem,12vw,4.5rem); }
+  #home .glass { backdrop-filter: blur(14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
