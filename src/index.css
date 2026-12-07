@@ -361,3 +361,31 @@ header nav a:hover { color: #e4c68d; }
 .font-bn.text-sm { font-size: max(0.9375rem, 15px); line-height: 1.85; }
 .font-bn.text-base { line-height: 1.9; }
 .font-bn h1, .font-bn h2, .font-bn h3 { letter-spacing: 0 !important; line-height: 1.35; }
+
+
+/* Seamless portrait fade: let the lower body dissolve into the page background */
+#home .hero-cutout-image {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0,0,0,.92) 76%,
+    rgba(0,0,0,.58) 86%,
+    rgba(0,0,0,.2) 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0,0,0,.92) 76%,
+    rgba(0,0,0,.58) 86%,
+    rgba(0,0,0,.2) 95%,
+    transparent 100%
+  );
+}
+#home .hero-cutout-ground { opacity:0 !important; }
+#home .hero-cutout-glow {
+  background: radial-gradient(ellipse at 50% 58%,rgba(214,183,123,.09) 0%,rgba(214,183,123,.025) 44%,transparent 74%);
+  filter:blur(34px);
+}
