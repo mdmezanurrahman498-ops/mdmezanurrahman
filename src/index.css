@@ -220,7 +220,7 @@ header nav a:hover { color: #e4c68d; }
 #home .hero-cutout-ground { z-index:0; pointer-events:none; background:radial-gradient(ellipse,rgba(214,183,123,.16),rgba(255,255,255,.035) 42%,transparent 72%); filter:blur(13px); }
 #home .hero-cutout-image { filter:drop-shadow(0 22px 38px rgba(0,0,0,.28)); }
 @media(max-width:767px) {
- #home .hero-cutout-wrap { min-height:0; height:clamp(390px,68vh,590px); }
+ #home .hero-cutout-wrap { min-height:0; height:clamp(520px,82vh,760px); }
  #home .hero-cutout-image { height:100%; max-height:100%; width:100%; }
 }
 @media(prefers-reduced-motion:reduce) { #home .hero-cutout-image { transition:none; } }
