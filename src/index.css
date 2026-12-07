@@ -236,3 +236,34 @@ header nav a:hover { color: #e4c68d; }
   #home .hero-cutout-image { width:126%; height:100%; max-height:none; transform:translateX(-2%) scale(1.12); }
   #home .hero-cutout-glow { width:100%; height:75%; }
 }
+
+
+/* Refined portrait scale, true centering on mobile, and a soft standing surface */
+#home .hero-cutout-wrap {
+  width:100%; max-width:980px; height:min(108vh,980px); min-height:820px;
+  overflow:visible; align-self:end; justify-self:center;
+}
+#home .hero-cutout-image {
+  width:165%; max-width:none; height:100%; max-height:none;
+  margin-left:-32.5%; object-fit:contain; object-position:center bottom;
+  transform:scale(1.12); transform-origin:center bottom;
+}
+#home .hero-cutout-ground {
+  left:50%; bottom:1.5%; width:88%; height:42px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 48%,rgba(222,196,151,.32) 0%,rgba(190,160,111,.17) 28%,rgba(255,255,255,.07) 48%,transparent 74%);
+  filter:blur(9px); opacity:.95;
+}
+#home .hero-cutout-glow { width:118%; height:82%; }
+@media(max-width:767px) {
+  #home .hero-cutout-wrap {
+    width:calc(100vw - 20px); max-width:none; height:min(92vh,900px);
+    min-height:720px; margin-left:50%; transform:translateX(-50%);
+  }
+  #home .hero-cutout-image {
+    width:145%; height:100%; max-height:none; margin-left:-22.5%;
+    transform:scale(1.08); object-position:center bottom;
+  }
+  #home .hero-cutout-ground { width:92%; height:38px; bottom:1.5%; }
+  #home .hero-cutout-glow { width:108%; height:76%; }
+}
