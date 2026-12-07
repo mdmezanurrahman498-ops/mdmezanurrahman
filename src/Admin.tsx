@@ -3,13 +3,14 @@ import type { FormEvent } from 'react'
 import type { User } from '@supabase/supabase-js'
 import { ArrowLeft, FileText, FolderKanban, Image, LogOut, MessageSquare, Save, ShieldCheck, UserRound, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
+import MoreAdmin from './MoreAdmin'
 
-type Tab = 'profile' | 'projects' | 'blog' | 'gallery' | 'feedback' | 'messages'
+type Tab = 'profile' | 'projects' | 'blog' | 'gallery' | 'feedback' | 'messages' | 'more'
 type Profile = { display_name:string; headline_bn:string|null; headline_en:string|null; intro_bn:string|null; intro_en:string|null; about_bn:string|null; about_en:string|null; photo_url:string|null; location_bn:string|null; location_en:string|null; public_email:string|null; public_phone:string|null; social_links:Record<string,string> }
 type Item = Record<string, any>
 
 const tabs: {id:Tab;label:string;icon:typeof UserRound}[] = [
-  {id:'profile',label:'প্রোফাইল',icon:UserRound},{id:'projects',label:'প্রজেক্ট',icon:FolderKanban},{id:'blog',label:'ব্লগ',icon:FileText},{id:'gallery',label:'গ্যালারি',icon:Image},{id:'feedback',label:'ফিডব্যাক',icon:MessageSquare},{id:'messages',label:'বার্তা',icon:MessageSquare},
+  {id:'profile',label:'প্রোফাইল',icon:UserRound},{id:'projects',label:'প্রজেক্ট',icon:FolderKanban},{id:'blog',label:'ব্লগ',icon:FileText},{id:'gallery',label:'গ্যালারি',icon:Image},{id:'feedback',label:'ফিডব্যাক',icon:MessageSquare},{id:'messages',label:'বার্তা',icon:MessageSquare},{id:'more',label:'অন্যান্য কনটেন্ট',icon:FolderKanban},
 ]
 
 export default function Admin() {
@@ -48,7 +49,7 @@ export default function Admin() {
   {tab==='blog'&&<><form onSubmit={addItem} className="mb-8 grid gap-3 rounded-xl border border-white/10 p-4 md:grid-cols-2"><h3 className="font-bn md:col-span-2 text-lg">নতুন ব্লগ পোস্ট</h3><input className="admin-input" placeholder="শিরোনাম (বাংলা)" value={draft.title_bn} onChange={e=>setDraft({...draft,title_bn:e.target.value})}/><input className="admin-input" placeholder="Title (English)" value={draft.title_en} onChange={e=>setDraft({...draft,title_en:e.target.value})}/><input className="admin-input" placeholder="Unique slug" required value={draft.slug} onChange={e=>setDraft({...draft,slug:e.target.value})}/><textarea className="admin-input" placeholder="Excerpt (বাংলা)" value={draft.excerpt_bn} onChange={e=>setDraft({...draft,excerpt_bn:e.target.value})}/><textarea className="admin-input" placeholder="Excerpt (English)" value={draft.excerpt_en} onChange={e=>setDraft({...draft,excerpt_en:e.target.value})}/><textarea className="admin-input md:col-span-2 min-h-32" placeholder="মূল লেখা (বাংলা)" value={draft.body_bn} onChange={e=>setDraft({...draft,body_bn:e.target.value})}/><textarea className="admin-input md:col-span-2 min-h-32" placeholder="Article body (English)" value={draft.body_en} onChange={e=>setDraft({...draft,body_en:e.target.value})}/><button className="admin-primary md:col-span-2" disabled={busy}>ড্রাফট হিসেবে সংরক্ষণ</button></form><ItemList items={items} kind="blog" onDelete={removeItem} onToggle={updateStatus}/></>}
   {tab==='gallery'&&<ItemList items={items} kind="gallery" onDelete={removeItem} onToggle={updateStatus}/>}
   {tab==='feedback'&&<ItemList items={items} kind="feedback" onDelete={removeItem} onToggle={updateStatus}/>}
-  {tab==='messages'&&<ItemList items={items} kind="messages" onDelete={removeItem} onToggle={updateStatus}/>}
+  {tab==='messages'&&<ItemList items={items} kind="messages" onDelete={removeItem} onToggle={updateStatus}/>}{tab==='more'&&<MoreAdmin/>}
   </section></div></div>
 }
 
