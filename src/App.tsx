@@ -1,150 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Code2, Globe2, Menu, Mic2, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Code2, Globe2, Menu, Mic2, Send, X } from 'lucide-react'
+import Admin from './Admin'
+import { supabase } from './lib/supabase'
+import './admin.css'
 
-type Language = 'bn' | 'en'
-
-const copy = {
-  bn: {
-    nav: ['পরিচিতি', 'আমার সম্পর্কে', 'কাজ', 'যোগাযোগ'],
-    eyebrow: 'স্বাগতম আমার ব্যক্তিগত পরিসরে',
-    titleA: 'ভাবনা থেকে',
-    titleB: 'বাস্তবতার পথে।',
-    intro: 'আমি মেজানুর রহমান—একজন শিক্ষক, সৃজনশীল নির্মাতা এবং প্রযুক্তিপ্রেমী। শিক্ষা, গল্প ও প্রযুক্তির মাধ্যমে ইতিবাচক কিছু তৈরি করাই আমার আগ্রহ।',
-    explore: 'আমার সম্পর্কে জানুন',
-    work: 'আমার কাজ দেখুন',
-    scroll: 'আরও নিচে দেখুন',
-    aboutTag: 'একটু পরিচয়',
-    aboutTitle: 'শেখা, তৈরি করা এবং এগিয়ে চলা।',
-    aboutText: 'শিক্ষাদান আমাকে মানুষ গড়ার অনুপ্রেরণা দেয়, আর প্রযুক্তি ও সৃজনশীল কাজ আমাকে নতুন সম্ভাবনা খুঁজতে শেখায়। প্রতিটি উদ্যোগে শেখা, সততা ও অর্থবহ প্রভাবকে গুরুত্ব দিই।',
-    focus: 'যে বিষয়গুলোতে কাজ করি',
-    projectsTag: 'নির্বাচিত উদ্যোগ',
-    projectsTitle: 'ভাবনাকে কাজে রূপ দিই।',
-    project1: 'শিক্ষা ব্যবস্থাপনার জন্য একটি সমন্বিত ডিজিটাল প্ল্যাটফর্ম।',
-    project2: 'জীবনের গল্প, বাস্তবতা ও আবেগঘন কনটেন্টের একটি সৃজনশীল উদ্যোগ।',
-    contactTag: 'যোগাযোগ',
-    contactTitle: 'একটি সুন্দর কথোপকথন শুরু হোক।',
-    contactText: 'কাজ, সহযোগিতা কিংবা নতুন কোনো ধারণা নিয়ে কথা বলতে চাইলে যোগাযোগ করতে পারেন।',
-    footer: 'সততা, শিক্ষা ও সৃজনশীলতার পথে।'
-  },
-  en: {
-    nav: ['About', 'My Story', 'Work', 'Contact'],
-    eyebrow: 'WELCOME TO MY PERSONAL SPACE',
-    titleA: 'Turning ideas',
-    titleB: 'into meaningful work.',
-    intro: 'I’m Mezanur Rahman—an educator, creative maker, and technology enthusiast. I enjoy building meaningful things through education, stories, and technology.',
-    explore: 'Discover my story',
-    work: 'Explore my work',
-    scroll: 'SCROLL TO EXPLORE',
-    aboutTag: 'A LITTLE INTRODUCTION',
-    aboutTitle: 'Learning, creating, and moving forward.',
-    aboutText: 'Teaching inspires me to help people grow, while technology and creative work encourage me to explore new possibilities. I value learning, integrity, and meaningful impact in every initiative.',
-    focus: 'AREAS I EXPLORE',
-    projectsTag: 'SELECTED INITIATIVES',
-    projectsTitle: 'Ideas brought to life.',
-    project1: 'A unified digital platform designed for madrasa management.',
-    project2: 'A creative platform for life stories, reality, and emotional storytelling.',
-    contactTag: 'GET IN TOUCH',
-    contactTitle: 'Let’s start a meaningful conversation.',
-    contactText: 'Feel free to reach out about work, collaboration, or a new idea.',
-    footer: 'Moving forward with integrity, education, and creativity.'
-  }
-}
-
-const rise = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0 } }
-
-export default function App() {
-  const [lang, setLang] = useState<Language>('bn')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const t = copy[lang]
-  const navIds = ['home', 'about', 'work', 'contact']
-  const focus = [
-    { icon: BookOpen, title: lang === 'bn' ? 'শিক্ষা ও পাঠদান' : 'Education & Teaching', text: lang === 'bn' ? 'জ্ঞান ভাগ করে নেওয়া এবং শেখার পরিবেশ তৈরি।' : 'Sharing knowledge and creating spaces to learn.' },
-    { icon: Code2, title: lang === 'bn' ? 'প্রযুক্তি ও নির্মাণ' : 'Technology & Building', text: lang === 'bn' ? 'সমস্যার কার্যকর ডিজিটাল সমাধান খোঁজা।' : 'Exploring practical digital solutions to real problems.' },
-    { icon: Mic2, title: lang === 'bn' ? 'সৃজনশীল কনটেন্ট' : 'Creative Content', text: lang === 'bn' ? 'গল্প, অভিজ্ঞতা ও ভাবনা মানুষের কাছে পৌঁছে দেওয়া।' : 'Sharing stories, experiences, and ideas.' }
-  ]
-
-  return (
-    <main className="overflow-hidden bg-forest text-ivory">
-      <div className="pointer-events-none fixed inset-0 site-grid opacity-70" />
-      <div className="orb fixed -left-40 top-20 h-96 w-96 rounded-full bg-emerald/70 opacity-70" />
-      <div className="orb fixed -right-40 top-[35%] h-96 w-96 rounded-full bg-amber-700/20 opacity-50" />
-
-      <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-5 py-6 md:px-10">
-        <a href="#home" className="text-sm font-semibold tracking-[.18em] text-champagne">MMR<span className="ml-2 text-white/80">/ PORTFOLIO</span></a>
-        <nav className="hidden items-center gap-8 md:flex">
-          {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} className="text-sm text-white/65 transition hover:text-champagne">{item}</a>)}
-        </nav>
-        <div className="flex items-center gap-2">
-          <button onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')} className="glass flex items-center gap-2 rounded-full px-3 py-2 text-xs text-champagne" aria-label="Change language"><Globe2 size={14}/>{lang === 'bn' ? 'EN' : 'বাং'}</button>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="glass rounded-full p-2 md:hidden" aria-label="Toggle menu">{menuOpen ? <X size={18}/> : <Menu size={18}/>}</button>
-        </div>
-        {menuOpen && <nav className="glass absolute left-5 right-5 top-20 flex flex-col gap-4 rounded-2xl p-5 md:hidden">{t.nav.map((item, i) => <a onClick={() => setMenuOpen(false)} key={item} href={`#${navIds[i]}`} className="text-sm">{item}</a>)}</nav>}
-      </header>
-
-      <section id="home" className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-center px-5 pb-24 pt-16 md:px-10 md:pt-20">
-        <motion.div initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: .13 } } }} className="max-w-4xl">
-          <motion.div variants={rise} transition={{ duration: .7 }} className="mb-7 flex items-center gap-3 text-[10px] font-semibold tracking-[.28em] text-champagne md:text-xs"><span className="h-px w-9 bg-champagne"/>{t.eyebrow}</motion.div>
-          <motion.h1 variants={rise} transition={{ duration: .8 }} className="text-5xl font-semibold leading-[1.13] tracking-tight md:text-7xl lg:text-8xl">
-            {t.titleA}<br/><span className="gold-text">{t.titleB}</span>
-          </motion.h1>
-          <motion.p variants={rise} transition={{ duration: .8 }} className="font-bn mt-8 max-w-2xl text-base leading-8 text-white/65 md:text-lg md:leading-9">{t.intro}</motion.p>
-          <motion.div variants={rise} transition={{ duration: .8 }} className="mt-10 flex flex-wrap gap-3">
-            <a href="#about" className="group inline-flex items-center gap-3 rounded-full bg-champagne px-6 py-3.5 text-sm font-semibold text-forest transition hover:bg-[#ead5a5]">{t.explore}<ArrowUpRight size={16}/></a>
-            <a href="#work" className="glass inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm text-white/85 transition hover:border-champagne/50">{t.work}<ArrowRight size={16}/></a>
-          </motion.div>
-        </motion.div>
-        <div className="absolute bottom-8 left-5 flex items-center gap-3 text-[9px] tracking-[.3em] text-white/35 md:left-10"><ArrowDown size={13}/>{t.scroll}</div>
-        <div className="pointer-events-none absolute bottom-16 right-10 hidden h-64 w-64 items-center justify-center rounded-full border border-champagne/15 md:flex"><div className="absolute inset-5 rounded-full border border-champagne/10"/><div className="h-36 w-36 rounded-full border border-champagne/20 bg-gradient-to-br from-champagne/10 to-transparent"/><span className="absolute text-5xl font-light text-champagne/50">م</span></div>
-      </section>
-
-      <section id="about" className="relative border-t border-white/10 bg-white/[.025] px-5 py-24 md:px-10 md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-[.7fr_1.3fr] md:gap-24">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: .3 }} variants={rise} transition={{ duration: .7 }}>
-            <p className="text-[10px] font-semibold tracking-[.28em] text-champagne">{t.aboutTag}</p>
-            <div className="mt-7 aspect-[4/5] max-w-xs overflow-hidden rounded-[2rem] border border-champagne/20 bg-gradient-to-br from-emerald to-[#10271f] p-5">
-              <div className="flex h-full items-end rounded-[1.5rem] border border-white/10 bg-[radial-gradient(circle_at_50%_30%,rgba(216,189,131,.15),transparent_55%)] p-5"><span className="text-xs tracking-[.2em] text-white/35">PROFILE PHOTO<br/>COMING SOON</span></div>
-            </div>
-          </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: .3 }} variants={rise} transition={{ duration: .7, delay: .1 }} className="self-center">
-            <h2 className="font-bn max-w-2xl text-3xl font-semibold leading-tight md:text-5xl">{t.aboutTitle}</h2>
-            <p className="font-bn mt-7 max-w-2xl text-base leading-8 text-white/60">{t.aboutText}</p>
-            <p className="mt-12 text-[10px] font-semibold tracking-[.25em] text-champagne">{t.focus}</p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">{focus.map(({ icon: Icon, title, text: desc }) => <div key={title} className="glass rounded-2xl p-4 transition duration-300 hover:-translate-y-1 hover:border-champagne/40"><Icon className="mb-5 text-champagne" size={20}/><h3 className="font-bn text-sm font-semibold">{title}</h3><p className="font-bn mt-2 text-xs leading-6 text-white/45">{desc}</p></div>)}</div>
-          </motion.div>
-        </div>
-      </section>
-
-      <section id="work" className="relative mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={rise} transition={{ duration: .7 }}>
-          <p className="text-[10px] font-semibold tracking-[.28em] text-champagne">{t.projectsTag}</p>
-          <h2 className="font-bn mt-5 text-3xl font-semibold md:text-5xl">{t.projectsTitle}</h2>
-        </motion.div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <motion.a href="#contact" whileHover={{ y: -6 }} className="glass group rounded-[2rem] p-7 md:p-10">
-            <div className="flex items-start justify-between"><span className="rounded-full border border-champagne/25 px-3 py-1 text-[10px] tracking-widest text-champagne">01 / DIGITAL EDUCATION</span><ArrowUpRight className="text-champagne transition group-hover:translate-x-1 group-hover:-translate-y-1"/></div>
-            <div className="mt-16 text-3xl font-semibold">Madrasa<span className="gold-text">One</span></div>
-            <p className="font-bn mt-4 max-w-md leading-7 text-white/55">{t.project1}</p>
-          </motion.a>
-          <motion.a href="#contact" whileHover={{ y: -6 }} className="glass group rounded-[2rem] p-7 md:p-10">
-            <div className="flex items-start justify-between"><span className="rounded-full border border-champagne/25 px-3 py-1 text-[10px] tracking-widest text-champagne">02 / CREATIVE MEDIA</span><ArrowUpRight className="text-champagne transition group-hover:translate-x-1 group-hover:-translate-y-1"/></div>
-            <div className="mt-16 text-3xl font-semibold">Voice <span className="gold-text">of Mezan</span></div>
-            <p className="font-bn mt-4 max-w-md leading-7 text-white/55">{t.project2}</p>
-          </motion.a>
-        </div>
-      </section>
-
-      <section id="contact" className="relative border-t border-white/10 bg-white/[.025] px-5 py-24 text-center md:px-10 md:py-32">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={rise} transition={{ duration: .7 }} className="mx-auto max-w-3xl">
-          <p className="text-[10px] font-semibold tracking-[.28em] text-champagne">{t.contactTag}</p>
-          <h2 className="font-bn mt-6 text-4xl font-semibold leading-tight md:text-6xl">{t.contactTitle}</h2>
-          <p className="font-bn mx-auto mt-6 max-w-xl leading-8 text-white/55">{t.contactText}</p>
-          <a href="mailto:hello@example.com" className="mt-9 inline-flex items-center gap-3 rounded-full bg-champagne px-7 py-4 text-sm font-semibold text-forest transition hover:bg-[#ead5a5]">Get in touch <ArrowUpRight size={17}/></a>
-          <p className="mt-4 text-xs text-white/30">Contact email will be added after confirmation.</p>
-        </motion.div>
-      </section>
-
-      <footer className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-8 text-center text-xs text-white/35 md:flex-row md:px-10"><span>© {new Date().getFullYear()} Md Mezanur Rahman</span><span className="font-bn">{t.footer}</span><a href="#home" className="text-champagne transition hover:text-white">Back to top ↑</a></footer>
-    </main>
-  )
+type Language='bn'|'en'
+type Profile={display_name:string;headline_bn:string|null;headline_en:string|null;intro_bn:string|null;intro_en:string|null;about_bn:string|null;about_en:string|null;photo_url:string|null;public_email:string|null;public_phone:string|null}
+type Project={id:string;title_bn:string|null;title_en:string;summary_bn:string|null;summary_en:string|null;project_url:string|null;featured:boolean}
+type Post={id:string;title_bn:string|null;title_en:string;excerpt_bn:string|null;excerpt_en:string|null;slug:string}
+const fallback={display_name:'Md Mezanur Rahman',headline_bn:'শিক্ষক • নির্মাতা • সৃজনশীল মানুষ',headline_en:'Educator • Builder • Creator',intro_bn:'আমি মেজানুর রহমান—একজন শিক্ষক, সৃজনশীল নির্মাতা এবং প্রযুক্তিপ্রেমী। শিক্ষা, গল্প ও প্রযুক্তির মাধ্যমে ইতিবাচক কিছু তৈরি করাই আমার আগ্রহ।',intro_en:'I’m Mezanur Rahman—an educator, creative maker, and technology enthusiast. I enjoy building meaningful things through education, stories, and technology.',about_bn:'শিক্ষাদান আমাকে মানুষ গড়ার অনুপ্রেরণা দেয়, আর প্রযুক্তি ও সৃজনশীল কাজ আমাকে নতুন সম্ভাবনা খুঁজতে শেখায়। প্রতিটি উদ্যোগে শেখা, সততা ও অর্থবহ প্রভাবকে গুরুত্ব দিই।',about_en:'Teaching inspires me to help people grow, while technology and creative work encourage me to explore new possibilities. I value learning, integrity, and meaningful impact in every initiative.',photo_url:null,public_email:null,public_phone:null}
+const rise={hidden:{opacity:0,y:28},visible:{opacity:1,y:0}}
+export default function App(){
+ if(window.location.pathname.startsWith('/admin'))return <Admin/>
+ const [lang,setLang]=useState<Language>('bn'),[menu,setMenu]=useState(false),[profile,setProfile]=useState<Profile>(fallback),[projects,setProjects]=useState<Project[]>([]),[posts,setPosts]=useState<Post[]>([]),[loading,setLoading]=useState(true),[form,setForm]=useState({name:'',email:'',subject:'',message:''}),[sent,setSent]=useState(false),[sendError,setSendError]=useState('')
+ useEffect(()=>{let live=true;(async()=>{const [p,pr,b]=await Promise.all([supabase.from('site_profile').select('*').eq('id',true).maybeSingle(),supabase.from('projects').select('*').eq('is_published',true).order('sort_order'),supabase.from('blog_posts').select('id,title_bn,title_en,excerpt_bn,excerpt_en,slug').eq('status','published').order('published_at',{ascending:false}).limit(3)]);if(!live)return;if(p.data)setProfile({...fallback,...p.data});if(pr.data)setProjects(pr.data);if(b.data)setPosts(b.data);setLoading(false)})();return()=>{live=false}},[])
+ const bn=lang==='bn',name=profile.display_name||'Md Mezanur Rahman'
+ async function sendMessage(e:React.FormEvent){e.preventDefault();setSendError('');const {error}=await supabase.from('contact_messages').insert({sender_name:form.name,sender_email:form.email,subject:form.subject||null,message:form.message,status:'new'});if(error){setSendError(bn?'বার্তা পাঠানো যায়নি। পরে আবার চেষ্টা করুন।':'Could not send your message. Please try again.')}else{setSent(true);setForm({name:'',email:'',subject:'',message:''})}}
+ const nav=bn?['পরিচিতি','আমার সম্পর্কে','কাজ','ব্লগ','যোগাযোগ']:['Home','About','Work','Journal','Contact']
+ return <main className="overflow-hidden bg-forest text-ivory"><div className="pointer-events-none fixed inset-0 site-grid opacity-70"/><div className="orb fixed -left-40 top-20 h-96 w-96 rounded-full bg-emerald/70 opacity-70"/><div className="orb fixed -right-40 top-[35%] h-96 w-96 rounded-full bg-amber-700/20 opacity-50"/>
+ <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-5 py-6 md:px-10"><a href="#home" className="text-sm font-semibold tracking-[.12em] text-champagne">{name}<span className="ml-2 text-white/50">/ PORTFOLIO</span></a><nav className="hidden items-center gap-7 md:flex">{nav.map((n,i)=><a key={n} href={['#home','#about','#work','#journal','#contact'][i]} className="text-sm text-white/65 transition hover:text-champagne">{n}</a>)}</nav><div className="flex items-center gap-2"><button onClick={()=>setLang(bn?'en':'bn')} className="glass flex items-center gap-2 rounded-full px-3 py-2 text-xs text-champagne"><Globe2 size={14}/>{bn?'EN':'বাং'}</button><button onClick={()=>setMenu(!menu)} className="glass rounded-full p-2 md:hidden" aria-label="Menu">{menu?<X size={18}/>:<Menu size={18}/>}</button></div>{menu&&<nav className="glass absolute left-5 right-5 top-20 flex flex-col gap-4 rounded-2xl p-5 md:hidden">{nav.map((n,i)=><a onClick={()=>setMenu(false)} key={n} href={['#home','#about','#work','#journal','#contact'][i]}>{n}</a>)}</nav>}</header>
+ <section id="home" className="relative mx-auto flex min-h-[82vh] max-w-7xl flex-col justify-center px-5 pb-24 pt-16 md:px-10 md:pt-20"><motion.div initial="hidden" animate="visible" variants={{visible:{transition:{staggerChildren:.13}}}} className="max-w-4xl"><motion.div variants={rise} className="mb-7 flex items-center gap-3 text-[10px] font-semibold tracking-[.28em] text-champagne md:text-xs"><span className="h-px w-9 bg-champagne"/>{bn?'শিক্ষক • নির্মাতা • স্বপ্নদ্রষ্টা':'EDUCATOR • BUILDER • CREATOR'}</motion.div><motion.h1 variants={rise} className="text-5xl font-semibold leading-[1.13] tracking-tight md:text-7xl lg:text-8xl">{bn?'ভাবনা থেকে':'Turning ideas'}<br/><span className="gold-text">{bn?'বাস্তবতার পথে।':'into meaningful work.'}</span></motion.h1><motion.p variants={rise} className="font-bn mt-8 max-w-2xl text-base leading-8 text-white/65 md:text-lg md:leading-9">{(bn?profile.intro_bn:profile.intro_en)||fallback[bn?'intro_bn':'intro_en']}</motion.p><motion.div variants={rise} className="mt-10 flex flex-wrap gap-3"><a href="#about" className="inline-flex items-center gap-3 rounded-full bg-champagne px-6 py-3.5 text-sm font-semibold text-forest">{bn?'আমার সম্পর্কে জানুন':'Discover my story'}<ArrowUpRight size={16}/></a><a href="#work" className="glass inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm text-white/85">{bn?'আমার কাজ দেখুন':'Explore my work'}<ArrowRight size={16}/></a></motion.div></motion.div><div className="absolute bottom-8 left-5 flex items-center gap-3 text-[9px] tracking-[.3em] text-white/35 md:left-10"><ArrowDown size={13}/>{bn?'আরও নিচে দেখুন':'SCROLL TO EXPLORE'}</div></section>
+ <section id="about" className="relative border-t border-white/10 bg-white/[.025] px-5 py-24 md:px-10 md:py-32"><div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-[.7fr_1.3fr] md:gap-24"><motion.div initial="hidden" whileInView="visible" viewport={{once:true}} variants={rise}><p className="text-[10px] font-semibold tracking-[.28em] text-champagne">{bn?'একটু পরিচয়':'A LITTLE INTRODUCTION'}</p><div className="mt-7 aspect-[4/5] max-w-xs overflow-hidden rounded-[2rem] border border-champagne/20 bg-gradient-to-br from-emerald to-[#10271f] p-5">{profile.photo_url?<img src={profile.photo_url} alt={name} className="h-full w-full rounded-[1.5rem] object-cover"/>:<div className="flex h-full items-end rounded-[1.5rem] border border-white/10 bg-[radial-gradient(circle_at_50%_30%,rgba(216,189,131,.15),transparent_55%)] p-5"><span className="text-xs tracking-[.2em] text-white/35">PROFILE PHOTO</span></div>}</div></motion.div><motion.div initial="hidden" whileInView="visible" viewport={{once:true}} variants={rise} className="self-center"><h2 className="font-bn max-w-2xl text-3xl font-semibold leading-tight md:text-5xl">{bn?'শেখা, তৈরি করা এবং এগিয়ে চলা।':'Learning, creating, and moving forward.'}</h2><p className="font-bn mt-7 max-w-2xl text-base leading-8 text-white/60">{(bn?profile.about_bn:profile.about_en)||fallback[bn?'about_bn':'about_en']}</p><p className="mt-12 text-[10px] font-semibold tracking-[.25em] text-champagne">{bn?'যে বিষয়গুলোতে কাজ করি':'AREAS I EXPLORE'}</p><div className="mt-5 grid gap-3 sm:grid-cols-3">{[{icon:BookOpen,title:bn?'শিক্ষা ও পাঠদান':'Education & Teaching',desc:bn?'জ্ঞান ভাগ করে নেওয়া।':'Sharing knowledge.'},{icon:Code2,title:bn?'প্রযুক্তি ও নির্মাণ':'Technology & Building',desc:bn?'ডিজিটাল সমাধান তৈরি।':'Building digital solutions.'},{icon:Mic2,title:bn?'সৃজনশীল কনটেন্ট':'Creative Content',desc:bn?'গল্প ও ভাবনার প্রকাশ।':'Stories and ideas.'}].map(({icon:Icon,title,desc})=><div key={title} className="glass rounded-2xl p-4 transition hover:-translate-y-1"><Icon className="mb-5 text-champagne" size={20}/><h3 className="font-bn text-sm font-semibold">{title}</h3><p className="font-bn mt-2 text-xs leading-6 text-white/45">{desc}</p></div>)}</div></motion.div></div></section>
+ <section id="work" className="relative mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32"><p className="text-[10px] font-semibold tracking-[.28em] text-champagne">{bn?'নির্বাচিত উদ্যোগ':'SELECTED WORK'}</p><h2 className="font-bn mt-5 text-3xl font-semibold md:text-5xl">{bn?'ভাবনাকে কাজে রূপ দিই।':'Ideas brought to life.'}</h2><div className="mt-12 grid gap-5 md:grid-cols-2">{(projects.length?projects:[]).map((p,i)=><a key={p.id} href={p.project_url||'#contact'} target={p.project_url?'_blank':undefined} rel="noreferrer" className="glass group rounded-[2rem] p-7 transition hover:-translate-y-1 md:p-10"><div className="flex items-start justify-between"><span className="rounded-full border border-champagne/25 px-3 py-1 text-[10px] tracking-widest text-champagne">0{i+1} / PROJECT</span><ArrowUpRight className="text-champagne"/></div><div className="mt-16 text-3xl font-semibold">{bn?(p.title_bn||p.title_en):p.title_en}</div><p className="font-bn mt-4 max-w-md leading-7 text-white/55">{bn?(p.summary_bn||''):(p.summary_en||'')}</p></a>)}{!projects.length&&<p className="font-bn text-sm text-white/45">{loading?(bn?'লোড হচ্ছে…':'Loading…'):(bn?'প্রজেক্টের তথ্য শিগগিরই যুক্ত হবে।':'Projects will be added soon.')}</p>}</div></section>
+ <section id="journal" className="border-t border-white/10 bg-white/[.025] px-5 py-20 md:px-10"><div className="mx-auto max-w-7xl"><p className="text-[10px] tracking-[.25em] text-champagne">{bn?'লেখালেখি ও ভাবনা':'JOURNAL & THOUGHTS'}</p><h2 className="font-bn mt-4 text-3xl font-semibold">{bn?'সাম্প্রতিক লেখা':'Latest writing'}</h2><div className="mt-8 grid gap-4 md:grid-cols-3">{posts.map(p=><a key={p.id} href={`/blog/${p.slug}`} className="glass rounded-2xl p-6"><h3 className="font-bn text-lg">{bn?(p.title_bn||p.title_en):p.title_en}</h3><p className="font-bn mt-3 text-sm leading-7 text-white/50">{bn?(p.excerpt_bn||''):(p.excerpt_en||'')}</p></a>)}{!posts.length&&<p className="font-bn text-sm text-white/40">{bn?'নতুন লেখা শিগগিরই প্রকাশিত হবে।':'New articles will appear here soon.'}</p>}</div></div></section>
+ <section id="contact" className="relative border-t border-white/10 px-5 py-24 text-center md:px-10 md:py-32"><div className="mx-auto max-w-3xl"><p className="text-[10px] font-semibold tracking-[.28em] text-champagne">{bn?'যোগাযোগ':'GET IN TOUCH'}</p><h2 className="font-bn mt-6 text-4xl font-semibold leading-tight md:text-6xl">{bn?'একটি সুন্দর কথোপকথন শুরু হোক।':'Let’s start a meaningful conversation.'}</h2><p className="font-bn mx-auto mt-6 max-w-xl leading-8 text-white/55">{bn?'কাজ, সহযোগিতা কিংবা নতুন কোনো ধারণা নিয়ে কথা বলতে চাইলে যোগাযোগ করতে পারেন।':'Reach out about work, collaboration or a new idea.'}</p>{profile.public_email&&<p className="mt-3 text-sm text-champagne">{profile.public_email}</p>}<form onSubmit={sendMessage} className="mx-auto mt-10 grid max-w-xl gap-3 text-left"><input required placeholder={bn?'আপনার নাম':'Your name'} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="glass rounded-xl px-4 py-3 text-sm outline-none"/><input required type="email" placeholder={bn?'ইমেইল':'Email'} value={form.email} onChange={e=>setForm({...form,email:e.target.value})} className="glass rounded-xl px-4 py-3 text-sm outline-none"/><input placeholder={bn?'বিষয়':'Subject'} value={form.subject} onChange={e=>setForm({...form,subject:e.target.value})} className="glass rounded-xl px-4 py-3 text-sm outline-none"/><textarea required rows={4} placeholder={bn?'আপনার বার্তা লিখুন':'Your message'} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} className="glass rounded-xl px-4 py-3 text-sm outline-none"/><button className="mx-auto inline-flex items-center gap-2 rounded-full bg-champagne px-7 py-3.5 text-sm font-semibold text-forest"><Send size={16}/>{bn?'বার্তা পাঠান':'Send message'}</button>{sent&&<p className="text-center text-sm text-emerald-300">{bn?'আপনার বার্তা পাঠানো হয়েছে।':'Your message has been sent.'}</p>}{sendError&&<p className="text-center text-sm text-red-300">{sendError}</p>}</form></div></section>
+ <footer className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-5 py-8 text-center text-xs text-white/35 md:flex-row md:px-10"><span>© {new Date().getFullYear()} {name}</span><span className="font-bn">{bn?'সততা, শিক্ষা ও সৃজনশীলতার পথে।':'Moving forward with integrity, education, and creativity.'}</span><a href="/admin" className="text-champagne transition hover:text-white">Admin</a></footer></main>
 }
