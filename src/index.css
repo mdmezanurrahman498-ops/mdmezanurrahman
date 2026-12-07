@@ -212,3 +212,15 @@ header nav a:hover { color: #e4c68d; }
 #home .portrait-frame:hover .portrait-image{transform:scale(1.045);filter:saturate(1.08)}
 @media(max-width:767px){#home .portrait-orbit-two{width:115%}#home .portrait-frame{width:78%}#home .portrait-halo{width:100%}}
 @media(prefers-reduced-motion:reduce){#home .portrait-frame,#home .portrait-image{transition:none}}
+
+
+/* Full-body transparent hero portrait — no frame, border or crop */
+#home .hero-cutout-wrap { min-height: min(78vh, 780px); isolation:isolate; }
+#home .hero-cutout-glow { z-index:0; pointer-events:none; background:radial-gradient(ellipse at 50% 58%,rgba(214,183,123,.17) 0%,rgba(214,183,123,.055) 42%,transparent 73%); filter:blur(28px); }
+#home .hero-cutout-ground { z-index:0; pointer-events:none; background:radial-gradient(ellipse,rgba(214,183,123,.16),rgba(255,255,255,.035) 42%,transparent 72%); filter:blur(13px); }
+#home .hero-cutout-image { filter:drop-shadow(0 22px 38px rgba(0,0,0,.28)); }
+@media(max-width:767px) {
+ #home .hero-cutout-wrap { min-height:0; height:clamp(390px,68vh,590px); }
+ #home .hero-cutout-image { height:100%; max-height:100%; width:100%; }
+}
+@media(prefers-reduced-motion:reduce) { #home .hero-cutout-image { transition:none; } }
