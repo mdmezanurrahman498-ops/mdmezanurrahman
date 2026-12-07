@@ -291,3 +291,36 @@ header nav a:hover { color: #e4c68d; }
   #home .hero-cutout-glow { left:50%; width:100%; transform:translateX(-50%); }
   #home .hero-cutout-ground { left:50%; width:90%; transform:translateX(-50%); bottom:2%; }
 }
+
+
+/* Portrait composition refinement: reduce mobile headroom and align feet with the light platform */
+@media(min-width:768px) {
+  #home .hero-cutout-wrap {
+    width:100%; max-width:1040px; height:min(116vh,1080px); min-height:900px;
+    justify-self:center; overflow:visible;
+  }
+  #home .hero-cutout-image {
+    width:208%; max-width:none; height:100%; max-height:none;
+    margin-left:-54%; object-fit:contain; object-position:center bottom;
+    transform:translateX(4%) scale(1.16); transform-origin:center bottom;
+  }
+  #home .hero-cutout-ground {
+    left:46%; width:82%; bottom:1.5%; transform:translateX(-50%);
+  }
+  #home .hero-cutout-glow { left:52%; width:122%; }
+}
+@media(max-width:767px) {
+  #home .hero-cutout-wrap {
+    width:100%; max-width:100%; min-width:0;
+    height:clamp(600px,86svh,820px); min-height:600px;
+    margin:0; padding:0; overflow:hidden; position:relative;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  #home .hero-cutout-image {
+    width:116%; max-width:none; height:100%; max-height:none;
+    margin-left:-8%; margin-right:0; object-fit:contain; object-position:center bottom;
+    transform:translateY(-2%) scale(1.08); transform-origin:center bottom;
+  }
+  #home .hero-cutout-ground { left:50%; width:88%; bottom:2%; transform:translateX(-50%); }
+  #home .hero-cutout-glow { left:50%; width:105%; height:80%; transform:translateX(-50%); }
+}
