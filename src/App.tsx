@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Code2, Globe2, Menu, Mic2, Send, X } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Code2, Globe2, HeartHandshake, Menu, Mic2, Send, X } from 'lucide-react'
 import Admin from './Admin'
 import PortfolioSections from './PortfolioSections'
 import BlogArticle from './BlogArticle'
