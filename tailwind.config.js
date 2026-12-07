@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        forest: '#071c17',
-        emerald: '#0c3027',
-        champagne: '#d8bd83',
-        ivory: '#f5f2e9'
+        forest: '#090b10',
+        emerald: '#191b24',
+        champagne: '#c9a875',
+        ivory: '#f3efe7'
       },
       fontFamily: {
         sans: ['DM Sans', 'Hind Siliguri', 'sans-serif'],
