@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -345,5 +345,19 @@ header nav a:hover { color: #e4c68d; }
   background: rgba(214,183,123,.055) !important;
 }
 
-/* Refined Bengali typography */
-.font-bn { font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif !important; letter-spacing: -0.015em; }
+/* Clear, connected Bengali typography */
+.font-bn {
+  font-family: 'Hind Siliguri', sans-serif !important;
+  letter-spacing: 0 !important;
+  word-break: normal;
+  overflow-wrap: normal;
+  line-break: auto;
+  font-kerning: normal;
+  font-variant-ligatures: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.font-bn.text-xs { font-size: max(0.8125rem, 13px); line-height: 1.75; }
+.font-bn.text-sm { font-size: max(0.9375rem, 15px); line-height: 1.85; }
+.font-bn.text-base { line-height: 1.9; }
+.font-bn h1, .font-bn h2, .font-bn h3 { letter-spacing: 0 !important; line-height: 1.35; }
