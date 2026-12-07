@@ -1,1 +1,4 @@
 .admin-shell{background:#071c17;min-height:100vh}.admin-card{background:rgba(255,255,255,.045);border:1px solid rgba(216,189,131,.16);backdrop-filter:blur(18px)}.admin-input{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(0,0,0,.2);padding:12px 13px;color:#f5f2e9;font:inherit;font-size:14px;outline:none}.admin-input:focus{border-color:#d8bd83}.admin-primary{border-radius:999px;background:#d8bd83;padding:12px 20px;color:#071c17;font-size:14px;font-weight:700}.admin-primary:disabled{opacity:.55}.admin-ghost{border:1px solid rgba(216,189,131,.25);border-radius:999px;padding:8px 12px;color:#d8bd83;font-size:12px}
+
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
