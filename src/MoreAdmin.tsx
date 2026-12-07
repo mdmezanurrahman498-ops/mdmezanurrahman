@@ -1,4 +1,5 @@
 import { useEffect,useState } from 'react'
+import type { FormEvent } from 'react'
 import { supabase } from './lib/supabase'
 type Row=Record<string,any>
 const kinds=[['education','শিক্ষা'],['experiences','অভিজ্ঞতা'],['skills','দক্ষতা'],['achievements','অর্জন'],['gallery_items','গ্যালারি ছবি'],['testimonials','প্রশংসাপত্র'],['media_items','ভিডিও / অডিও'],['resumes','সিভি']]
@@ -7,7 +8,7 @@ export default function MoreAdmin(){
  async function load(){const {data,error}=await supabase.from(kind).select('*').order('created_at',{ascending:false}).limit(60);setRows(error?[]:data||[])}
  useEffect(()=>{load()},[kind])
  const set=(k:string,val:string)=>setV(old=>({...old,[k]:val}))
- async function save(e:React.FormEvent){e.preventDefault();setBusy(true);setNotice('');let url=''
+ async function save(e:FormEvent){e.preventDefault();setBusy(true);setNotice('');let url=''
   if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path='portfolio/'+kind+'/'+Date.now()+'-'+safe;const up=await supabase.storage.from('portfolio-public').upload(path,file,{upsert:false,contentType:file.type});if(up.error){setNotice(up.error.message);setBusy(false);return}url=supabase.storage.from('portfolio-public').getPublicUrl(path).data.publicUrl}
   let p:Row={is_published:false,sort_order:0}
   if(kind==='education')p={...p,qualification_bn:v.title_bn,institution_bn:v.subtitle_bn,qualification_en:v.title_en,institution_en:v.subtitle_en,subject_bn:v.extra_bn,subject_en:v.extra_en,start_date:v.start_date||null,end_date:v.end_date||null,result_text:v.result_text,description_bn:v.description_bn,description_en:v.description_en}
