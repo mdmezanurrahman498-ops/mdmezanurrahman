@@ -324,3 +324,22 @@ header nav a:hover { color: #e4c68d; }
   #home .hero-cutout-ground { left:50%; width:88%; bottom:2%; transform:translateX(-50%); }
   #home .hero-cutout-glow { left:50%; width:105%; height:80%; transform:translateX(-50%); }
 }
+
+
+/* Restore one consistent dark editorial surface across the lower portfolio */
+.services-panel {
+  background: linear-gradient(145deg, #121212 0%, #0c0c0c 58%, #15130f 100%) !important;
+  color: #f5f1e9 !important;
+}
+.services-panel .text-black\/55 {
+  color: rgba(245,241,233,.58) !important;
+}
+.services-panel .border-black\/15 {
+  border-color: rgba(214,183,123,.18) !important;
+}
+.services-panel .service-row {
+  border-color: rgba(214,183,123,.18) !important;
+}
+.services-panel .service-row:hover {
+  background: rgba(214,183,123,.055) !important;
+}
