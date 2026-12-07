@@ -54,3 +54,32 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .hero-aura, .hero-orbit, .hero-orbit-reverse { animation: none !important; }
 }
+
+
+/* Dark cinematic palette refinement */
+:root {
+  color: #f3efe7;
+  background: #090b10;
+  color-scheme: dark;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(102, 111, 133, .10), transparent 34rem),
+    radial-gradient(ellipse at 88% 42%, rgba(164, 125, 76, .075), transparent 32rem),
+    #090b10;
+}
+.site-grid {
+  background-image:
+    linear-gradient(rgba(201,168,117,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,117,.025) 1px, transparent 1px);
+}
+.gold-text {
+  background-image: linear-gradient(110deg, #f1e2c5 0%, #b99762 48%, #e8d2a8 100%);
+}
+.glass {
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  border-color: rgba(201,168,117,.17);
+  box-shadow: 0 12px 40px rgba(0,0,0,.12);
+}
+.orb { opacity: .42; }
+::selection { background: #c9a875; color: #090b10; }
