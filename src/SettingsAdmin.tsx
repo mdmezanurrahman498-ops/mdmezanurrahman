@@ -1,11 +1,12 @@
 import {useEffect,useState} from 'react'
+import type { FormEvent } from 'react'
 import {supabase} from './lib/supabase'
 type Row=Record<string,any>
 export default function SettingsAdmin(){
  const [s,setS]=useState<Row|null>(null),[p,setP]=useState<Row|null>(null),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
  useEffect(()=>{Promise.all([supabase.from('site_settings').select('*').eq('id',true).maybeSingle(),supabase.from('site_profile').select('social_links').eq('id',true).maybeSingle()]).then(([a,b])=>{if(a.data)setS(a.data);if(b.data)setP(b.data)})},[])
  const update=(k:string,v:any)=>setS((old:any)=>({...old,[k]:v}))
- async function save(e:React.FormEvent){e.preventDefault();if(!s)return;setBusy(true);const [a,b]=await Promise.all([supabase.from('site_settings').update({...s,updated_at:new Date().toISOString()}).eq('id',true),supabase.from('site_profile').update({social_links:p?.social_links||{}}).eq('id',true)]);setNotice(a.error?.message||b.error?.message||'সাইট সেটিংস সংরক্ষণ হয়েছে।');setBusy(false)}
+ async function save(e:FormEvent){e.preventDefault();if(!s)return;setBusy(true);const [a,b]=await Promise.all([supabase.from('site_settings').update({...s,updated_at:new Date().toISOString()}).eq('id',true),supabase.from('site_profile').update({social_links:p?.social_links||{}}).eq('id',true)]);setNotice(a.error?.message||b.error?.message||'সাইট সেটিংস সংরক্ষণ হয়েছে।');setBusy(false)}
  const field=(k:string,label:string)=><label className="block text-sm text-white/65">{label}<input className="admin-input mt-2" value={s?.[k]||''} onChange={e=>update(k,e.target.value)}/></label>
  const social=(k:string,label:string)=><label className="block text-sm text-white/65">{label}<input className="admin-input mt-2" value={p?.social_links?.[k]||''} onChange={e=>setP((old:any)=>({...old,social_links:{...(old?.social_links||{}),[k]:e.target.value}}))}/></label>
  if(!s)return <p className="py-8 text-center text-sm text-white/50">সেটিংস লোড হচ্ছে…</p>
