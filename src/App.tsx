@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Code2, Globe2, Menu, Mic2, Send, X } from 'lucide-react'
 import Admin from './Admin'
 import PortfolioSections from './PortfolioSections'
+import BlogArticle from './BlogArticle'
 import { supabase } from './lib/supabase'
 import './admin.css'
 
@@ -15,6 +16,7 @@ const fallback={display_name:'Md Mezanur Rahman',headline_bn:'শিক্ষক
 const rise={hidden:{opacity:0,y:28},visible:{opacity:1,y:0}}
 export default function App(){
  if(window.location.pathname.startsWith('/admin'))return <Admin/>
+ if(window.location.pathname.startsWith('/blog/'))return <BlogArticle slug={decodeURIComponent(window.location.pathname.split('/').pop()||'')}/>
  const [lang,setLang]=useState<Language>('bn'),[menu,setMenu]=useState(false),[profile,setProfile]=useState<Profile>(fallback),[projects,setProjects]=useState<Project[]>([]),[posts,setPosts]=useState<Post[]>([]),[loading,setLoading]=useState(true),[form,setForm]=useState({name:'',email:'',subject:'',message:''}),[sent,setSent]=useState(false),[sendError,setSendError]=useState('')
  useEffect(()=>{let live=true;(async()=>{const [p,pr,b]=await Promise.all([supabase.from('site_profile').select('*').eq('id',true).maybeSingle(),supabase.from('projects').select('*').eq('is_published',true).order('sort_order'),supabase.from('blog_posts').select('id,title_bn,title_en,excerpt_bn,excerpt_en,slug').eq('status','published').order('published_at',{ascending:false}).limit(3)]);if(!live)return;if(p.data)setProfile({...fallback,...p.data});if(pr.data)setProjects(pr.data);if(b.data)setPosts(b.data);setLoading(false)})();return()=>{live=false}},[])
  const bn=lang==='bn',name=profile.display_name||'Md Mezanur Rahman'
