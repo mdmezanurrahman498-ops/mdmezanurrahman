@@ -11,7 +11,7 @@ export default function PortfolioSections({bn}:{bn:boolean}){
   if(live){const next:Record<string,Row[]>={};names.forEach((n,i)=>next[n]=results[i].data||[]);setD(next)}
  })();return()=>{live=false}},[])
  const txt=(r:Row,a:string,b:string)=>bn?(r[a]||r[b]||''):(r[b]||r[a]||'')
- const heading=(a:string,b:string)=><div className="mb-8"><h2 className="font-bn text-3xl font-semibold leading-tight md:text-5xl">{a}</h2></div>
+ const heading=(a:string,_b:string)=><div className="mb-8"><h2 className="font-bn text-3xl font-semibold leading-tight md:text-5xl">{a}</h2></div>
  const empty=(s:string)=><p className="glass rounded-xl p-5 text-sm text-white/45">{s}</p>
  return <div>
  <section id="education" className="mx-auto max-w-7xl px-5 py-20 md:px-10">{heading('পড়াশোনার পথচলা','MY EDUCATION')}<div className="grid gap-4 md:grid-cols-2">{d.education?.map(r=><motion.article key={r.id} initial={{opacity:0,y:38}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.65}} whileHover={{y:-6}} className="glass rounded-2xl p-6"><GraduationCap className="mb-4 text-champagne"/><h3 className="font-bn text-xl font-semibold">{txt(r,'qualification_bn','qualification_en')}</h3><p className="mt-2 text-champagne">{txt(r,'institution_bn','institution_en')}</p><p className="mt-2 text-xs text-white/45">{txt(r,'subject_bn','subject_en')} · {r.start_date||''} – {r.end_date|| (bn?'চলমান':'Present')}</p>{r.result_text&&<p className="mt-2 text-sm text-white/60">{r.result_text}</p>}<p className="font-bn mt-3 text-sm leading-7 text-white/55">{txt(r,'description_bn','description_en')}</p></motion.article>)}{!d.education?.length&&empty(bn?'পড়াশোনার বিস্তারিত তথ্য শিগগিরই যোগ করা হবে।':'Education details will appear here soon.')}</div></section>
