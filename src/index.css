@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -343,8 +344,6 @@ header nav a:hover { color: #e4c68d; }
 .services-panel .service-row:hover {
   background: rgba(214,183,123,.055) !important;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;800;900&display=swap');
 
 /* Refined Bengali typography */
 .font-bn { font-family: 'Anek Bangla', 'Hind Siliguri', sans-serif !important; letter-spacing: -0.015em; }
