@@ -83,3 +83,17 @@ body {
 }
 .orb { opacity: .42; }
 ::selection { background: #c9a875; color: #090b10; }
+
+
+/* Premium editorial surfaces and floating-in cards */
+.glass {
+  border-radius: 1.25rem;
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+#about, #work, #journal, #gallery, #education, #experience {
+  scroll-margin-top: 5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass { transition: none !important; }
+}
