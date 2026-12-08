@@ -23,6 +23,19 @@ export const galleryCategories:{id:'all'|GalleryCategory;bn:string;en:string}[]=
 
 export const galleryPhotos:GalleryPhoto[]=[
  {
+  id:'imam-training-certificate-2025',category:'recognition',image:'/gallery/imam-training-certificate-2025.jpg',
+  title_bn:'ইমাম প্রশিক্ষণ একাডেমির সনদ ও সম্মাননা গ্রহণ',title_en:'Receiving certificate and crest at Imam Training Academy',
+  description_bn:'ইসলামিক ফাউন্ডেশনের ইমাম প্রশিক্ষণ একাডেমি, চট্টগ্রাম কেন্দ্রে ১১৯৯তম দলের প্রশিক্ষণ শেষে সমাপনী ও সনদ বিতরণী অনুষ্ঠানে সনদ ও সম্মাননা স্মারক গ্রহণের মুহূর্ত, ১ ডিসেম্বর ২০২৫।',
+  description_en:'Receiving the certificate and crest at the closing ceremony of the 1199th batch at the Imam Training Academy, Chattogram centre of Islamic Foundation, on 1 December 2025.',
+ },
+ {
+  id:'computer-training-certificate',category:'recognition',image:'/gallery/computer-training-certificate.jpg',
+  title_bn:'কম্পিউটার প্রশিক্ষণ কোর্সের সনদ গ্রহণ',title_en:'Receiving the computer training course certificate',
+  description_bn:'ইমাম প্রশিক্ষণ একাডেমি, চট্টগ্রামে হাফেজ, ইমাম, মাদ্রাসা ছাত্র ও বেকার যুবকদের জন্য আয়োজিত দুই মাসব্যাপী কম্পিউটার প্রশিক্ষণ কোর্সের সমাপনী ও সনদ বিতরণী অনুষ্ঠানে সনদ গ্রহণের মুহূর্ত।',
+  description_en:'Receiving the certificate at the closing ceremony of the two-month computer training course for hafez, imams, madrasa students and unemployed youth at the Imam Training Academy, Chattogram.',
+ },
+
+ {
   id:'climate-strike-2023',category:'climate',image:'/gallery/climate-strike-2023.jpg',
   title_bn:'জলবায়ু আন্দোলনে অংশগ্রহণ',title_en:'Taking part in a climate strike',
   description_bn:'পরিবেশ ও জলবায়ু রক্ষার দাবিতে তরুণদের সচেতনতামূলক কর্মসূচিতে অংশগ্রহণের একটি মুহূর্ত।',
