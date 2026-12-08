@@ -5,7 +5,6 @@ export default {
     extend: {
       colors: {
         forest: '#090b10',
-        emerald: '#191b24',
         champagne: '#c9a875',
         ivory: '#f3efe7'
       },

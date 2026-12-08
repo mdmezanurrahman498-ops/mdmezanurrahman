@@ -1,0 +1,15 @@
+{
+  "name": "Md Mezanur Rahman",
+  "short_name": "Mezanur Rahman",
+  "description": "Md Mezanur Rahman-এর অফিসিয়াল ব্যক্তিগত ও পেশাগত ওয়েবসাইট।",
+  "lang": "bn",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0c0c",
+  "theme_color": "#0c0c0c",
+  "icons": [
+    { "src": "/favicon-48x48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
