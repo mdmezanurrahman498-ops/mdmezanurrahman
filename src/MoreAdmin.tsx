@@ -2,7 +2,7 @@ import { useEffect,useState } from 'react'
 import type { FormEvent } from 'react'
 import { supabase } from './lib/supabase'
 type Row=Record<string,any>
-const kinds=[['education','শিক্ষা'],['experiences','অভিজ্ঞতা'],['skills','দক্ষতা'],['achievements','Certificates & Training Gallery'],['gallery_items','গ্যালারি ছবি'],['testimonials','প্রশংসাপত্র'],['media_items','ভিডিও / অডিও'],['resumes','সিভি'],['volunteer_works','স্বেচ্ছাসেবামূলক কাজ ও সামাজিক অবদান']]
+const kinds=[['education','শিক্ষা'],['experiences','অভিজ্ঞতা'],['skills','দক্ষতা'],['achievements','Certificates & Training Gallery'],['testimonials','প্রশংসাপত্র'],['media_items','ভিডিও / অডিও'],['resumes','সিভি'],['volunteer_works','স্বেচ্ছাসেবামূলক কাজ ও সামাজিক অবদান']]
 export default function MoreAdmin(){
  const [kind,setKind]=useState('education'),[rows,setRows]=useState<Row[]>([]),[v,setV]=useState<Record<string,string>>({}),[file,setFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState('')
  async function load(){const {data,error}=await supabase.from(kind).select('*').order('created_at',{ascending:false}).limit(60);setRows(error?[]:data||[])}

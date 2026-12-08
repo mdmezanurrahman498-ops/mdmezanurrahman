@@ -113,3 +113,58 @@ export const galleryPhotos:GalleryPhoto[]=[
   description_en:'Receiving the first-place prize at a discussion programme.',
  },
 ]
+
+export type GalleryAdminEntry=GalleryPhoto&{
+ rowId?:string
+ source:'static'|'dynamic'
+ hidden:boolean
+ published:boolean
+ sortOrder:number
+}
+
+const categoryIds:GalleryCategory[]=['child-protection','climate','drowning-prevention','disaster-service','leadership','humanitarian','recognition']
+
+export function parseGalleryMarkers(row:Record<string,any>){
+ const altEn=String(row.alt_en||'')
+ const match=altEn.match(/^(?:\[gallery-id:([a-z0-9-]+)\])?(?:\[category:([a-z-]+)\])?\s*/)
+ const altBn=String(row.alt_bn||'')
+ return {
+  galleryId:match?.[1]||'',
+  category:(categoryIds.includes(match?.[2] as GalleryCategory)?match?.[2]:'leadership') as GalleryCategory,
+  description_en:altEn.replace(/^(?:\[gallery-id:[a-z0-9-]+\])?(?:\[category:[a-z-]+\])?\s*/,''),
+  description_bn:altBn.replace(/^\[hidden\]\s*/,''),
+  hidden:altBn.startsWith('[hidden]'),
+ }
+}
+
+export function encodeGalleryAltEn(galleryId:string,category:GalleryCategory,descriptionEn:string){
+ return `${galleryId?`[gallery-id:${galleryId}]`:''}[category:${category}] ${descriptionEn||''}`.trim()
+}
+
+export function mergeGalleryEntries(dynamicRows:Record<string,any>[]=[]):GalleryAdminEntry[]{
+ const entries=new Map<string,GalleryAdminEntry>()
+ galleryPhotos.forEach((photo,index)=>entries.set(photo.id,{...photo,source:'static',hidden:false,published:true,sortOrder:(index+1)*10}))
+ const staticByImage=new Map(galleryPhotos.map(photo=>[photo.image,photo.id]))
+ for(const row of dynamicRows){
+  if(!row.image_url)continue
+  const markers=parseGalleryMarkers(row)
+  const staticId=markers.galleryId&&entries.has(markers.galleryId)?markers.galleryId:staticByImage.get(row.image_url)
+  const base=staticId?entries.get(staticId):undefined
+  const entry:GalleryAdminEntry={
+   id:staticId||'admin-'+row.id,
+   rowId:row.id,
+   source:staticId?'static':'dynamic',
+   category:markers.category,
+   image:row.image_url,
+   title_bn:row.title_bn||base?.title_bn||row.title_en||'কাজের মুহূর্ত',
+   title_en:row.title_en||base?.title_en||row.title_bn||'A moment from my work',
+   description_bn:markers.description_bn||base?.description_bn||'',
+   description_en:markers.description_en||base?.description_en||'',
+   hidden:markers.hidden,
+   published:row.is_published!==false,
+   sortOrder:typeof row.sort_order==='number'&&row.sort_order>0?row.sort_order:(base?.sortOrder||1000),
+  }
+  entries.set(entry.id,entry)
+ }
+ return [...entries.values()].sort((a,b)=>a.sortOrder-b.sortOrder)
+}

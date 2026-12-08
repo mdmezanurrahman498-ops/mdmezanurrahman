@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Camera, Expand, X } from 'lucide-react'
-import { galleryCategories, galleryPhotos } from './gallery'
+import { galleryCategories, mergeGalleryEntries } from './gallery'
 import type { GalleryCategory, GalleryPhoto } from './gallery'
 
 type Row=Record<string,any>
@@ -10,16 +10,7 @@ type Filter='all'|GalleryCategory
 export default function GallerySection({bn,dynamicRows=[]}:{bn:boolean;dynamicRows?:Row[]}){
  const [filter,setFilter]=useState<Filter>('all')
  const [selected,setSelected]=useState<GalleryPhoto|null>(null)
- const dynamicPhotos=useMemo<GalleryPhoto[]>(()=>dynamicRows.filter(r=>r.image_url).map(r=>({
-  id:'admin-'+r.id,
-  category:'leadership' as GalleryCategory,
-  image:r.image_url,
-  title_bn:r.title_bn||r.title_en||'কাজের মুহূর্ত',
-  title_en:r.title_en||r.title_bn||'A moment from my work',
-  description_bn:r.alt_bn||'',
-  description_en:r.alt_en||r.alt_bn||'',
- })),[dynamicRows])
- const all=[...galleryPhotos,...dynamicPhotos]
+ const all=useMemo<GalleryPhoto[]>(()=>mergeGalleryEntries(dynamicRows).filter(photo=>photo.published&&!photo.hidden),[dynamicRows])
  const visible=filter==='all'?all:all.filter(photo=>photo.category===filter)
 
  return <section id="gallery" className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
