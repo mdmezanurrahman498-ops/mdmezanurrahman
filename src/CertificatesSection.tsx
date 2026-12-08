@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Award, BadgeCheck, CalendarDays, Expand, X } from 'lucide-react'
+import { BadgeCheck, CalendarDays, Expand, X } from 'lucide-react'
 import { certificateCategories, certificateSkillGroups, certificates } from './certificates'
 import type { Certificate, CertificateCategory } from './certificates'
 
@@ -29,8 +29,7 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
  }),[dynamicRows])
  const all=[...certificates,...dynamicCertificates]
  const visible=filter==='all'?all:all.filter(c=>c.category===filter)
- const featured=certificates.filter(c=>c.featured)
- const stats=[
+  const stats=[
   {value:String(all.length),label:bn?'সার্টিফিকেট ও স্বীকৃতি':'Certificates & recognitions'},
   {value:'6',label:bn?'পেশাগত প্রশিক্ষণ':'Professional trainings'},
   {value:'2017–2026',label:bn?'অর্জনের সময়কাল':'Years covered'},
@@ -52,20 +51,7 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
    </div>
 
    <div className="mt-14">
-    <h3 className="font-bn text-2xl font-semibold">{bn?'প্রধান যোগ্যতা ও প্রশিক্ষণ':'Key qualifications & training'}</h3>
-    <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-     {featured.map(c=><button key={c.id} onClick={()=>setSelected(c)} className="glass group rounded-2xl p-6 text-left transition hover:-translate-y-1">
-      <Award className="mb-4 text-champagne"/>
-      <h4 className="font-bn text-lg font-semibold leading-7">{bn?c.title_bn:c.title_en}</h4>
-      <p className="font-bn mt-2 text-sm text-champagne">{bn?c.issuer_bn:c.issuer_en}</p>
-      <p className="font-bn mt-2 flex items-center gap-2 text-xs text-white/45"><CalendarDays size={14}/>{bn?c.date_bn:c.date_en}</p>
-      <p className="font-bn mt-3 text-sm leading-7 text-white/55">{bn?c.description_bn:c.description_en}</p>
-     </button>)}
-    </div>
-   </div>
-
-   <div className="mt-14">
-    <h3 className="font-bn text-2xl font-semibold">{bn?'সার্টিফিকেট থেকে অর্জিত দক্ষতা':'Skills evidenced by these certificates'}</h3>
+    <h3 className="font-bn text-2xl font-semibold">{bn?'দক্ষতা ও প্রশিক্ষণের ক্ষেত্র':'Skills & training areas'}</h3>
     <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
      {certificateSkillGroups.map(group=><div key={group.title_en} className="glass rounded-2xl p-6">
       <h4 className="font-bn font-semibold text-champagne">{bn?group.title_bn:group.title_en}</h4>
