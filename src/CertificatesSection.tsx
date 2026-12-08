@@ -32,7 +32,6 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
   const stats=[
   {value:String(all.length),label:bn?'সার্টিফিকেট ও স্বীকৃতি':'Certificates & recognitions'},
   {value:'6',label:bn?'পেশাগত প্রশিক্ষণ':'Professional trainings'},
-  {value:'2017–2026',label:bn?'অর্জনের সময়কাল':'Years covered'},
   {value:'5',label:bn?'বিষয়ভিত্তিক বিভাগ':'Subject categories'},
  ]
  return <section id="certificates" className="border-y border-white/10 bg-white/[.025] px-5 py-20 md:px-10 md:py-24">
@@ -46,7 +45,7 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
     <div className="glass flex items-center gap-3 rounded-2xl px-5 py-4 text-sm text-white/70"><BadgeCheck className="shrink-0 text-champagne"/><span className="font-bn">{bn?'প্রতিটি কার্ডে ক্লিক করলে বড় ছবি দেখা যাবে।':'Select any card to view the certificate at a larger size.'}</span></div>
    </div>
 
-   <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+   <div className="mt-10 grid grid-cols-3 gap-3">
     {stats.map(s=><div key={s.label} className="glass rounded-2xl p-5"><p className="text-3xl font-semibold text-champagne">{s.value}</p><p className="font-bn mt-2 text-sm text-white/55">{s.label}</p></div>)}
    </div>
 
