@@ -439,3 +439,33 @@ a,button{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s eas
   body::before,.gold-text,#home .hero-cutout-image{animation:none}
   .glass:hover,.service-row:hover{transform:none}
 }
+
+/* ===== Standing platform under hero photo (2026-12-08) ===== */
+#home .hero-cutout-wrap{transform-style:preserve-3d}
+#home .hero-cutout-ground{
+  opacity:1 !important;
+  left:50%;bottom:1.2%;width:min(62%,560px);height:120px;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(222,196,151,.30) 0%,rgba(190,160,111,.16) 42%,rgba(120,95,60,.08) 68%,transparent 78%);
+  border:1.5px solid rgba(214,183,123,.45);
+  box-shadow:
+    0 0 0 10px rgba(214,183,123,.05),
+    0 18px 42px rgba(0,0,0,.55),
+    inset 0 0 34px rgba(214,183,123,.16);
+  filter:none;
+  transform:translateX(-50%) rotateX(calc(66deg + var(--rx,0deg))) rotateY(var(--ry,0deg));
+  transform-origin:center center;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  animation:platform-breathe 7s ease-in-out infinite;
+}
+@keyframes platform-breathe{
+  0%,100%{scale:1 1}
+  50%{scale:.93 .93}
+}
+@media(max-width:767px){
+  #home .hero-cutout-ground{width:74%;height:96px;bottom:1.6%}
+}
+@media (prefers-reduced-motion:reduce){
+  #home .hero-cutout-ground{animation:none}
+}
