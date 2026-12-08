@@ -10,19 +10,23 @@ type Filter='all'|CertificateCategory
 export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dynamicRows?:Row[]}){
  const [filter,setFilter]=useState<Filter>('all')
  const [selected,setSelected]=useState<Certificate|null>(null)
- const dynamicCertificates=useMemo<Certificate[]>(()=>dynamicRows.filter(r=>r.proof_url).map(r=>({
-  id:'admin-'+r.id,
-  category:'leadership',
-  title_bn:r.title_bn||r.title_en||'সার্টিফিকেট',
-  title_en:r.title_en||r.title_bn||'Certificate',
-  issuer_bn:r.issuer_bn||r.issuer_en||'',
-  issuer_en:r.issuer_en||r.issuer_bn||'',
-  date_bn:r.achievement_date||'',
-  date_en:r.achievement_date||'',
-  description_bn:r.description_bn||r.description_en||'',
-  description_en:r.description_en||r.description_bn||'',
-  image:r.proof_url,
- })),[dynamicRows])
+ const dynamicCertificates=useMemo<Certificate[]>(()=>dynamicRows.filter(r=>r.proof_url).map(r=>{
+  const match=String(r.description_en||'').match(/^\[category:(professional|leadership|environment|culture|volunteer)\]\s*/)
+  const cleanDescriptionEn=String(r.description_en||'').replace(/^\[category:(professional|leadership|environment|culture|volunteer)\]\s*/,'')
+  return {
+   id:'admin-'+r.id,
+   category:(match?.[1]||'leadership') as CertificateCategory,
+   title_bn:r.title_bn||r.title_en||'সার্টিফিকেট',
+   title_en:r.title_en||r.title_bn||'Certificate',
+   issuer_bn:r.issuer_bn||r.issuer_en||'',
+   issuer_en:r.issuer_en||r.issuer_bn||'',
+   date_bn:r.achievement_date||'',
+   date_en:r.achievement_date||'',
+   description_bn:r.description_bn||cleanDescriptionEn,
+   description_en:cleanDescriptionEn||r.description_bn||'',
+   image:r.proof_url,
+  }
+ }),[dynamicRows])
  const all=[...certificates,...dynamicCertificates]
  const visible=filter==='all'?all:all.filter(c=>c.category===filter)
  const featured=certificates.filter(c=>c.featured)
