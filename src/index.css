@@ -389,3 +389,53 @@ header nav a:hover { color: #e4c68d; }
   background: radial-gradient(ellipse at 50% 58%,rgba(214,183,123,.09) 0%,rgba(214,183,123,.025) 44%,transparent 74%);
   filter:blur(34px);
 }
+
+/* ===== 3D depth & motion (2026-12-08) ===== */
+body::before{
+  content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38rem 26rem at 18% 12%,rgba(214,183,123,.10),transparent 65%),
+    radial-gradient(34rem 24rem at 84% 30%,rgba(96,125,190,.10),transparent 65%),
+    radial-gradient(30rem 22rem at 55% 88%,rgba(214,183,123,.07),transparent 65%);
+  animation:ambient-drift 26s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift{
+  from{transform:translate3d(-1.5%,-1%,0) scale(1)}
+  to{transform:translate3d(1.5%,1.5%,0) scale(1.06)}
+}
+section{perspective:1300px}
+.glass{
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease,border-color .55s ease;
+  will-change:transform;
+}
+.glass:hover{
+  transform:translateY(-7px) rotateX(2.4deg) rotateY(-2.4deg);
+  box-shadow:0 26px 55px -18px rgba(0,0,0,.65),0 14px 34px -14px rgba(214,183,123,.28);
+  border-color:rgba(214,183,123,.35);
+}
+.service-row{transition:transform .5s cubic-bezier(.22,1,.36,1),background .5s ease}
+.service-row:hover{transform:translateX(8px)}
+#gallery img{transition:transform .7s cubic-bezier(.22,1,.36,1)}
+#gallery figure:hover img,#gallery a:hover img{transform:scale(1.06) rotate(.6deg)}
+.gold-text{
+  background-size:220% auto;
+  animation:gold-shimmer 7s linear infinite;
+}
+@keyframes gold-shimmer{to{background-position:220% center}}
+#home .hero-cutout-wrap{perspective:1100px}
+#home .hero-cutout-image{
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  filter:drop-shadow(0 34px 44px rgba(0,0,0,.5));
+  animation:hero-float 7s ease-in-out infinite;
+}
+@keyframes hero-float{
+  0%,100%{translate:0 0}
+  50%{translate:0 -12px}
+}
+a,button{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,background .35s ease,color .35s ease}
+@media (prefers-reduced-motion:reduce){
+  body::before,.gold-text,#home .hero-cutout-image{animation:none}
+  .glass:hover,.service-row:hover{transform:none}
+}
