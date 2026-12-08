@@ -22,7 +22,7 @@ export default function GallerySection({bn,dynamicRows=[]}:{bn:boolean;dynamicRo
    </div>
    <div className="glass flex items-center gap-3 rounded-2xl px-5 py-4 text-sm text-white/70">
     <Camera className="shrink-0 text-champagne"/>
-    <span className="font-bn">{bn?`${all.length}টি বাছাই করা ছবি · ক্লিক করলে বড় করে দেখা যাবে`:`${all.length} selected photos · select any photo to view it larger`}</span>
+    <span className="font-bn">{bn?`${String(all.length).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)])}টি বাছাই করা ছবি · ক্লিক করলে বড় করে দেখা যাবে`:`${all.length} selected photos · select any photo to view it larger`}</span>
    </div>
   </div>
 

@@ -30,9 +30,9 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
  const all=[...certificates,...dynamicCertificates]
  const visible=filter==='all'?all:all.filter(c=>c.category===filter)
   const stats=[
-  {value:String(all.length),label:bn?'সার্টিফিকেট ও স্বীকৃতি':'Certificates & recognitions'},
-  {value:'6',label:bn?'পেশাগত প্রশিক্ষণ':'Professional trainings'},
-  {value:'5',label:bn?'বিষয়ভিত্তিক বিভাগ':'Subject categories'},
+  {value:bn?String(all.length).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]):String(all.length),label:bn?'সার্টিফিকেট ও স্বীকৃতি':'Certificates & recognitions'},
+  {value:bn?'৬':'6',label:bn?'পেশাগত প্রশিক্ষণ':'Professional trainings'},
+  {value:bn?'৫':'5',label:bn?'বিষয়ভিত্তিক বিভাগ':'Subject categories'},
  ]
  return <section id="certificates" className="border-y border-white/10 bg-white/[.025] px-5 py-20 md:px-10 md:py-24">
   <div className="mx-auto max-w-7xl">
