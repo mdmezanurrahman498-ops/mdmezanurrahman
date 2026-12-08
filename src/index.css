@@ -440,3 +440,16 @@ a,button{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s eas
   .glass:hover,.service-row:hover{transform:none}
 }
 
+
+/* ===== Mobile hero photo centering (2026-12-08) ===== */
+@media(max-width:1023px){
+  #home .hero-cutout-wrap{
+    width:100%;max-width:100%;height:clamp(460px,60svh,620px);min-height:460px;
+    margin:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;
+  }
+  #home .hero-cutout-image{
+    width:100%;max-width:100%;height:100%;margin:0;
+    object-fit:contain;object-position:center bottom;transform:none;
+  }
+  #home .hero-cutout-glow{left:50%;width:100%;transform:translateX(-50%)}
+}
