@@ -23,6 +23,12 @@ export const galleryCategories:{id:'all'|GalleryCategory;bn:string;en:string}[]=
 
 export const galleryPhotos:GalleryPhoto[]=[
  {
+  id:'fire-rescue-volunteer',category:'disaster-service',image:'/gallery/fire-rescue-volunteer.jpg',
+  title_bn:'ফায়ার অ্যান্ড রেসকিউ ভলান্টিয়ার হিসেবে',title_en:'As a fire and rescue volunteer',
+  description_bn:'অগ্নিনির্বাপণ ও উদ্ধারকাজের স্বেচ্ছাসেবী হিসেবে সহকর্মী ভলান্টিয়ারের সঙ্গে একটি মুহূর্ত। দুর্যোগে মানুষের পাশে দাঁড়ানোর প্রস্তুতিই এই সেবার মূল কথা।',
+  description_en:'A moment with a fellow volunteer in fire and rescue service. Being ready to stand beside people in times of disaster is at the heart of this work.',
+ },
+ {
   id:'imam-training-certificate-2025',category:'recognition',image:'/gallery/imam-training-certificate-2025.jpg',
   title_bn:'ইমাম প্রশিক্ষণ একাডেমির সনদ ও সম্মাননা গ্রহণ',title_en:'Receiving certificate and crest at Imam Training Academy',
   description_bn:'ইসলামিক ফাউন্ডেশনের ইমাম প্রশিক্ষণ একাডেমি, চট্টগ্রাম কেন্দ্রে ১১৯৯তম দলের প্রশিক্ষণ শেষে সমাপনী ও সনদ বিতরণী অনুষ্ঠানে সনদ ও সম্মাননা স্মারক গ্রহণের মুহূর্ত, ১ ডিসেম্বর ২০২৫।',
