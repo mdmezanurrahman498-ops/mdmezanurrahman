@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { BadgeCheck, CalendarDays, Expand, X } from 'lucide-react'
+import { BadgeCheck, CalendarDays, Expand } from 'lucide-react'
+import ImageLightbox from './ImageLightbox'
 import { certificateCategories, certificateSkillGroups, certificates } from './certificates'
 import type { Certificate, CertificateCategory } from './certificates'
 
@@ -42,7 +43,7 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
      <h2 className="font-bn mt-4 text-3xl font-semibold leading-tight md:text-5xl">{bn?'শেখা, প্রশিক্ষণ ও অর্জনের প্রমাণ':'Learning, training and recognition'}</h2>
      <p className="font-bn mt-5 max-w-3xl leading-8 text-white/55">{bn?'শিক্ষকতা, ইমাম প্রশিক্ষণ, কম্পিউটার ও গ্রাফিক ডিজাইন, ইলেকট্রিক্যাল দক্ষতা, নেতৃত্ব, পরিবেশ, মানবাধিকার, সাহিত্য ও স্বেচ্ছাসেবার সার্টিফিকেটগুলো বিষয় অনুযায়ী সাজানো হয়েছে। ব্যক্তিগত নম্বর ও জন্মতারিখের মতো সংবেদনশীল তথ্য প্রকাশিত ছবিতে ঢেকে দেওয়া হয়েছে।':'Certificates in teaching, imam training, computer and graphic design, electrical skills, leadership, environment, human rights, literature and volunteering are organised by subject. Sensitive details such as personal numbers and date of birth are covered in the published images.'}</p>
     </div>
-    <div className="glass flex items-center gap-3 rounded-2xl px-5 py-4 text-sm text-white/70"><BadgeCheck className="shrink-0 text-champagne"/><span className="font-bn">{bn?'প্রতিটি কার্ডে ক্লিক করলে বড় ছবি দেখা যাবে।':'Select any card to view the certificate at a larger size.'}</span></div>
+    <div className="glass flex items-center gap-3 rounded-2xl px-5 py-4 text-sm text-white/70"><BadgeCheck className="shrink-0 text-champagne"/><span className="font-bn">{bn?'প্রতিটি কার্ডে ক্লিক করলে বড় ছবি দেখা ও ডাউনলোড করা যাবে।':'Select any card to view the certificate at a larger size or download it.'}</span></div>
    </div>
 
    <div className="mt-10 grid grid-cols-3 gap-3">
@@ -84,15 +85,15 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
    </div>
   </div>
 
-  {selected&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={bn?selected.title_bn:selected.title_en} onClick={()=>setSelected(null)}>
-   <div className="max-h-[94vh] w-full max-w-6xl overflow-auto rounded-2xl bg-[#11131a] p-4 shadow-2xl md:p-6" onClick={e=>e.stopPropagation()}>
-    <div className="mb-4 flex items-start justify-between gap-4">
-     <div><h3 className="font-bn text-xl font-semibold">{bn?selected.title_bn:selected.title_en}</h3><p className="font-bn mt-1 text-sm text-champagne">{bn?selected.issuer_bn:selected.issuer_en} · {bn?selected.date_bn:selected.date_en}</p></div>
-     <button onClick={()=>setSelected(null)} className="glass shrink-0 rounded-full p-2" aria-label={bn?'বন্ধ করুন':'Close'}><X size={20}/></button>
-    </div>
-    <img src={selected.image} alt={bn?selected.title_bn:selected.title_en} className="mx-auto max-h-[76vh] w-auto max-w-full rounded-xl bg-white object-contain"/>
-    <p className="font-bn mx-auto mt-4 max-w-3xl text-center text-sm leading-7 text-white/60">{bn?selected.description_bn:selected.description_en}</p>
-   </div>
-  </div>}
+  {selected&&<ImageLightbox
+   bn={bn}
+   image={selected.image}
+   title={bn?selected.title_bn:selected.title_en}
+   subtitle={`${bn?selected.issuer_bn:selected.issuer_en} · ${bn?selected.date_bn:selected.date_en}`}
+   description={bn?selected.description_bn:selected.description_en}
+   downloadName={selected.title_en||selected.id}
+   whiteBackground
+   onClose={()=>setSelected(null)}
+  />}
  </section>
 }

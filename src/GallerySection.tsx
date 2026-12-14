@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Camera, Expand, X } from 'lucide-react'
+import { Camera, Expand } from 'lucide-react'
+import ImageLightbox from './ImageLightbox'
 import { galleryCategories, mergeGalleryEntries } from './gallery'
 import type { GalleryCategory, GalleryPhoto } from './gallery'
 
@@ -22,7 +23,7 @@ export default function GallerySection({bn,dynamicRows=[]}:{bn:boolean;dynamicRo
    </div>
    <div className="glass flex items-center gap-3 rounded-2xl px-5 py-4 text-sm text-white/70">
     <Camera className="shrink-0 text-champagne"/>
-    <span className="font-bn">{bn?`${String(all.length).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)])}টি বাছাই করা ছবি · ক্লিক করলে বড় করে দেখা যাবে`:`${all.length} selected photos · select any photo to view it larger`}</span>
+    <span className="font-bn">{bn?`${String(all.length).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)])}টি বাছাই করা ছবি · ক্লিক করলে বড় করে দেখা ও ডাউনলোড করা যাবে`:`${all.length} selected photos · select any photo to view it larger or download it`}</span>
    </div>
   </div>
 
@@ -50,18 +51,14 @@ export default function GallerySection({bn,dynamicRows=[]}:{bn:boolean;dynamicRo
    </motion.article>)}
   </div>
 
-  {selected&&<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label={bn?selected.title_bn:selected.title_en} onClick={()=>setSelected(null)}>
-   <div className="max-h-[94vh] w-full max-w-6xl overflow-auto rounded-2xl bg-[#11131a] p-4 shadow-2xl md:p-6" onClick={e=>e.stopPropagation()}>
-    <div className="mb-4 flex items-start justify-between gap-4">
-     <div>
-      <h3 className="font-bn text-xl font-semibold">{bn?selected.title_bn:selected.title_en}</h3>
-      <p className="font-bn mt-1 text-sm text-champagne">{bn?galleryCategories.find(x=>x.id===selected.category)?.bn:galleryCategories.find(x=>x.id===selected.category)?.en}</p>
-     </div>
-     <button onClick={()=>setSelected(null)} className="glass shrink-0 rounded-full p-2" aria-label={bn?'বন্ধ করুন':'Close'}><X size={20}/></button>
-    </div>
-    <img src={selected.image} alt={bn?selected.title_bn:selected.title_en} className="mx-auto max-h-[76vh] w-auto max-w-full rounded-xl object-contain"/>
-    {(bn?selected.description_bn:selected.description_en)&&<p className="font-bn mx-auto mt-4 max-w-3xl text-center text-sm leading-7 text-white/60">{bn?selected.description_bn:selected.description_en}</p>}
-   </div>
-  </div>}
+  {selected&&<ImageLightbox
+   bn={bn}
+   image={selected.image}
+   title={bn?selected.title_bn:selected.title_en}
+   subtitle={bn?galleryCategories.find(x=>x.id===selected.category)?.bn:galleryCategories.find(x=>x.id===selected.category)?.en}
+   description={bn?selected.description_bn:selected.description_en}
+   downloadName={selected.title_en||selected.id}
+   onClose={()=>setSelected(null)}
+  />}
  </section>
 }
