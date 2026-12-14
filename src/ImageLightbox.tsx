@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Download, ExternalLink, X, ZoomIn, ZoomOut } from 'lucide-react'
 
 type Props={
@@ -56,7 +57,10 @@ export default function ImageLightbox({bn,image,title,subtitle,description,downl
 
  const buttonClass='glass inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs text-white/85 transition hover:text-champagne disabled:opacity-50'
 
- return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-2 sm:p-4" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+ // Rendered in a portal at body level: the page sections use CSS perspective,
+ // which would otherwise make this fixed overlay position against the whole
+ // section instead of the viewport and push the dialog off-screen.
+ return createPortal(<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-2 text-[#f5f1e9] sm:p-4" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
   <div className="flex max-h-[96dvh] w-full max-w-6xl flex-col rounded-2xl bg-[#11131a] p-3 shadow-2xl sm:p-5" onClick={e=>e.stopPropagation()}>
    <div className="mb-3 flex shrink-0 flex-wrap items-start justify-between gap-3">
     <div className="min-w-0">
@@ -85,5 +89,5 @@ export default function ImageLightbox({bn,image,title,subtitle,description,downl
    </div>
    {description&&<p className="font-bn mx-auto mt-3 max-h-24 shrink-0 overflow-auto text-center text-sm leading-7 text-white/60">{description}</p>}
   </div>
- </div>
+ </div>,document.body)
 }
