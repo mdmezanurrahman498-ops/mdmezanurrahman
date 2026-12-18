@@ -17,7 +17,11 @@ export function formatDayMonthYear(value: unknown, bn: boolean): string {
   } else {
     const parsed = new Date(raw)
     if (Number.isNaN(parsed.getTime())) return raw
-    day = parsed.getDate(); month = parsed.getMonth() + 1; year = parsed.getFullYear()
+    // Timestamps (e.g. a blog post's published_at) are read in Bangladesh
+    // time, so the shown day is the Dhaka calendar day on every device.
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(parsed)
+    const part = (type: string) => Number(parts.find(p => p.type === type)?.value)
+    day = part('day'); month = part('month'); year = part('year')
   }
   if (month < 1 || month > 12 || day < 1 || day > 31) return raw
   return bn
@@ -29,4 +33,10 @@ export function formatDayMonthYear(value: unknown, bn: boolean): string {
 export function formatDayMonthYearNumeric(value: unknown): string {
   const match = String(value ?? '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/)
   return match ? `${match[3]}/${match[2]}/${match[1]}` : ''
+}
+
+// Current year in Bangladesh time, read from the live clock on every call —
+// used for the footer © year so it rolls over by itself at New Year.
+export function currentYearDhaka(): number {
+  return Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', year: 'numeric' }).format(new Date()))
 }
