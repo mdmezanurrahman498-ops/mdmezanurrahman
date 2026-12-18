@@ -9,6 +9,13 @@ const bnDigits = (value: string | number) => String(value).replace(/\d/g, d => '
 export function formatDayMonthYear(value: unknown, bn: boolean): string {
   if (!value) return ''
   const raw = String(value).trim()
+  const yearOnly = raw.match(/^(\d{4})$/)
+  if (yearOnly) return bn ? bnDigits(yearOnly[1]) : yearOnly[1]
+  const monthYear = raw.match(/^(\d{4})-(\d{2})$/)
+  if (monthYear && Number(monthYear[2]) >= 1 && Number(monthYear[2]) <= 12) {
+    const m = Number(monthYear[2])
+    return bn ? `${monthsBn[m - 1]} ${bnDigits(monthYear[1])}` : `${monthsEn[m - 1]} ${monthYear[1]}`
+  }
   let day: number, month: number, year: number
   const dateOnly = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/)
   if (dateOnly) {
@@ -27,12 +34,6 @@ export function formatDayMonthYear(value: unknown, bn: boolean): string {
   return bn
     ? `${bnDigits(day)} ${monthsBn[month - 1]} ${bnDigits(year)}`
     : `${day} ${monthsEn[month - 1]} ${year}`
-}
-
-// "18/12/2026" from a stored YYYY-MM-DD value, for the admin date fields.
-export function formatDayMonthYearNumeric(value: unknown): string {
-  const match = String(value ?? '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/)
-  return match ? `${match[3]}/${match[2]}/${match[1]}` : ''
 }
 
 // Current year in Bangladesh time, read from the live clock on every call —
