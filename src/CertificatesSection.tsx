@@ -4,6 +4,7 @@ import { BadgeCheck, CalendarDays, Expand } from 'lucide-react'
 import ImageLightbox from './ImageLightbox'
 import { certificateCategories, certificateSkillGroups, certificates } from './certificates'
 import type { Certificate, CertificateCategory } from './certificates'
+import { formatDayMonthYear } from './dateFormat'
 
 type Row=Record<string,any>
 type Filter='all'|CertificateCategory
@@ -21,8 +22,8 @@ export default function CertificatesSection({bn,dynamicRows=[]}:{bn:boolean;dyna
    title_en:r.title_en||r.title_bn||'Certificate',
    issuer_bn:r.issuer_bn||r.issuer_en||'',
    issuer_en:r.issuer_en||r.issuer_bn||'',
-   date_bn:r.achievement_date||'',
-   date_en:r.achievement_date||'',
+   date_bn:formatDayMonthYear(r.achievement_date,true),
+   date_en:formatDayMonthYear(r.achievement_date,false),
    description_bn:r.description_bn||cleanDescriptionEn,
    description_en:cleanDescriptionEn||r.description_bn||'',
    image:r.proof_url,
